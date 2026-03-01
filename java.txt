@@ -1,0 +1,1159 @@
+1.what is oops?
+2.what are features?
+3.what is mean by datatype?
+A.the datatype is what kind of data we stored.
+4.how to take primitive datatype?
+5.Local vs global variables and static vs non-static variables?
+6)public vs default?
+7)private vs protected?
+8)what is different order of parameters?
+9)can we override a main method?
+
+
+1.readability
+2.reusability
+3.space complexity
+4.time complexity
+
+
+Lab1)public class Professor{
+	String name="Arun";
+	int age=40;
+	String graduation="Phd";
+	String Department="computer science";
+}
+Lab2)public class NurseDetails{
+	public static void main(String [] args){
+		Nurse nurse=new Nurse();
+		System.out.println(nurse.name);
+		System.out.println(nurse.age);
+		}
+}
+public class Nurse{
+	String name="vasavi";
+	int age="20";
+}
+
+public class PatientDetails{
+	public static void main(String [] args){
+		Patient patient=new Patient();
+		System.out.println(patient.name);
+		System.out.println(patient.age);
+		}
+}
+public class Patient{
+	String name="vasavi";
+	int age="20";
+}
+
+Lab3)if(x>=10){
+	System.out.println("hello");
+     else{
+	sop("hi");
+	}
+
+1)Read an array and print an array:-
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+        int arr[] = new int[n];
+        for(int i=0;i<n;i++){
+            arr[i]=s.nextInt();
+        }
+        for(int i=0;i<n;i++){
+            System.out.print(arr[i]+" ");
+        }
+	}
+}
+
+2)sum
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+        int arr[] = new int[n];
+        int sum=0;
+        for(int i=0;i<n;i++){
+            arr[i]=s.nextInt();
+        }
+        for(int i=0;i<n;i++){
+            sum+=arr[i];
+        }
+        System.out.print(sum);
+	}
+}
+3)search element
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    int n = s.nextInt();
+        int arr[] = new int[n];
+        int sum=0;
+        for(int i=0;i<n;i++){
+            arr[i]=s.nextInt();
+        }
+        int value = s.nextInt();
+        for(int i=0;i<n;i++){
+            if(value==arr[i]){
+                System.out.println("YES");
+                return;
+            }
+        }
+        System.out.println("NO");
+	}
+}
+
+
+OOPS Task1:-
+import java.util.Scanner;
+class Car{
+    String Brand;
+    String Model;
+    int Year;
+    Car(String Brand,String Model,int Year){
+        this.Brand=Brand;
+        this.Model=Model;
+        this.Year=Year;
+    }
+    public void display(){
+        System.out.println("Brand:"+Brand);
+        System.out.println("Model:"+Model);
+        System.out.println("Year:"+Year);
+    }
+    
+}
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner s = new Scanner(System.in);
+	    String brand = s.nextLine();
+	    String model = s.nextLine();
+	    int year = s.nextInt();
+        Car car  = new Car(brand,model,year);
+        car.display();
+	}
+}
+
+Task3:-
+class Animal {
+    void make_sound() {
+        System.out.println("Animal sound");
+    }
+}
+class Dog extends Animal {
+    void make_sound() {
+        System.out.println("Bark");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.make_sound();
+    }
+}
+Task5:-
+abstract class Vehicle {
+    abstract void start();
+}
+class Car extends Vehicle {
+    void start() {
+        System.out.println("Car is starting...");
+    }
+}
+class Bike extends Vehicle {
+    void start() {
+        System.out.println("Bike is starting...");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Car car = new Car();
+        Bike bike = new Bike();
+        car.start();
+        bike.start();
+    }
+}
+Task4:-
+import java.util.Scanner;
+class Shape {
+    void area() {
+    }
+}
+class Circle extends Shape {
+    int radius;
+    Circle(int r) {
+        radius = r;
+    }
+    void area() {
+        double result = 3.14 * radius * radius;
+        System.out.println("Area of Circle: " + result);
+    }
+}
+class Rectangle extends Shape {
+    int length;
+    int width;
+    Rectangle(int l, int w) {
+        length = l;
+        width = w;
+    }
+    void area() {
+        int result = length * width;
+        System.out.println("Area of Rectangle: " + result);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String c = sc.next();   
+        int r = sc.nextInt();
+        
+        String rec = sc.next(); 
+        int l = sc.nextInt();
+        int w = sc.nextInt();
+
+        Shape s1 = new Circle(r);
+        Shape s2 = new Rectangle(l, w);
+
+        s1.area();
+        s2.area();
+    }
+}
+
+1)String:-
+1.String objects are immutable (cannot be changed).
+2.Any modification creates a new object.
+3.Stored in String Constant Pool.
+ex)String s = "Hello";
+   s = s + " World";
+
+2)StringBuilder:-
+1.Mutable sequence of characters.
+2.Any modifications in Same object modified.
+3.data stored in heap.
+ex)StringBuilder sb = new StringBuilder("Hello");
+   sb.append(" World");
+
+3)StringBuffer:-
+1.Mutable like StringBuilder
+2.Any modifications in Same object modified.
+3.data stored in heap.
+ex)StringBuffer sb = new StringBuffer("Hello");
+   sb.append(" World");
+
+string5th:-
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.next();
+        boolean onlyDigits = true;
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if (ch < '0' || ch > '9') {
+                onlyDigits = false;
+                break;
+            }
+        }
+
+        if (onlyDigits)
+            System.out.println("Yes");
+        else
+            System.out.println("No");
+    }
+}
+
+string 4th:-
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.next();
+        boolean onlyVowels = true;
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if (!(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+                  ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')) {
+                onlyVowels = false;
+                break;
+            }
+        }
+
+        if (onlyVowels)
+            System.out.println("Yes");
+        else
+            System.out.println("No");
+    }
+
+string1st:-
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String N = sc.next(); 
+        for(int i=N.length()-1;i>=0;i--){
+        System.out.print(N.charAt(i));
+        }
+    }
+}
+
+matrices 3rd question:-
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int N = sc.nextInt(); 
+        int M = sc.nextInt();   
+
+        int[][] A = new int[N][M];
+
+    
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < M; j++) {
+                A[i][j] = sc.nextInt();
+            }
+        }
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < M; j++) {
+                int B = sc.nextInt();
+                System.out.print(A[i][j] + B + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+matrices2:-
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int N = sc.nextInt();  
+        int M = sc.nextInt();  
+
+        int[] colSum = new int[M]; 
+
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < M; j++) {
+                int value = sc.nextInt();
+                colSum[j] = colSum[j] + value;
+            }
+        }
+
+        for (int j = 0; j < M; j++) {
+            System.out.println(colSum[j]);
+        }
+    }
+}
+
+matrices 1st :-
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int N = sc.nextInt();  
+        int M = sc.nextInt();  
+
+        for (int i = 0; i < N; i++) {
+            int sum = 0;
+
+            for (int j = 0; j < M; j++) {
+                int value = sc.nextInt();
+                sum = sum + value;
+            }
+
+            System.out.println(sum);
+        }
+    }
+}
+
+
+1)Here are 10 simple Java programs on exceptions:
+
+1. *Divide by Zero*:
+try {
+    int x = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+}
+2. *Array Index Out of Bounds*:
+try {
+    int[] arr = {1, 2, 3};
+    System.out.println(arr[5]);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Invalid index");
+}
+3. *Null Pointer Exception*:
+try {
+    String str = null;
+    System.out.println(str.length());
+} catch (NullPointerException e) {
+    System.out.println("Null value");
+}
+4. *Number Format Exception*:
+try {
+    String str = "abc";
+    int num = Integer.parseInt(str);
+} catch (NumberFormatException e) {
+    System.out.println("Invalid number format");
+}
+5. *File Not Found*:
+try {
+    File file = new File("nonexistent.txt");
+    Scanner scanner = new Scanner(file);
+} catch (FileNotFoundException e) {
+    System.out.println("File not found");
+}
+6. *Arithmetic Exception*:
+try {
+    int x = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Arithmetic error");
+}
+7. *String Index Out of Bounds*:
+try {
+    String str = "hello";
+    System.out.println(str.charAt(10));
+} catch (StringIndexOutOfBoundsException e) {
+    System.out.println("Invalid index");
+}
+8. *Class Not Found*:
+try {
+    Class.forName("InvalidClass");
+} catch (ClassNotFoundException e) {
+    System.out.println("Class not found");
+}
+9. *Negative Array Size*:
+try {
+    int[] arr = new int[-1];
+} catch (NegativeArraySizeException e) {
+    System.out.println("Invalid array size");
+}
+10. *Simple Try-Catch*:
+try {
+    throw new Exception("Error");
+} catch (Exception e) {
+    System.out.println("Caught exception");
+}
+
+2)Here are 10 simple Java programs on OOPs concepts:
+
+1. *Class and Object*:
+class Car {
+    String color;
+    void drive() {
+        System.out.println("Driving");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Car myCar = new Car();
+        myCar.color = "Red";
+        System.out.println(myCar.color);
+        myCar.drive();
+    }
+}
+2. *Constructor*:
+class Person {
+    String name;
+    Person(String n) {
+        name = n;
+    }
+    void display() {
+        System.out.println(name);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person("John");
+        p.display();
+    }
+}
+3. *Encapsulation*:
+class BankAccount {
+    private double balance;
+    void deposit(double amount) {
+        balance += amount;
+    }
+    double getBalance() {
+        return balance;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount();
+        acc.deposit(1000);
+        System.out.println(acc.getBalance());
+    }
+}
+4. *Inheritance*:
+class Animal {
+    void sound() {
+        System.out.println("Makes sound");
+    }
+}
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Barks");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.sound();
+        d.bark();
+    }
+}
+5. *Polymorphism (Method Overloading)*:
+class Calculator {
+    int add(int a, int b) {
+        return a + b;
+    }
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Calculator c = new Calculator();
+        System.out.println(c.add(2, 3));
+        System.out.println(c.add(2.5, 3.5));
+    }
+}
+6. *Polymorphism (Method Overriding)*:
+class Shape {
+    void draw() {
+        System.out.println("Drawing shape");
+    }
+}
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing circle");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Shape s = new Circle();
+        s.draw();
+    }
+}
+7. *Abstraction (Abstract Class)*:
+abstract class Animal {
+    abstract void sound();
+}
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Barks");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.sound();
+    }
+}
+8. *Interface*:
+interface Printable {
+    void print();
+}
+class Document implements Printable {
+    public void print() {
+        System.out.println("Printing document");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Printable p = new Document();
+        p.print();
+    }
+}
+9. *Static Keyword*:
+class Student {
+    static int count = 0;
+    Student() {
+        count++;
+    }
+    static void displayCount() {
+        System.out.println(count);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        new Student();
+        new Student();
+        Student.displayCount();
+    }
+}
+10. *this Keyword*:
+class Person {
+    String name;
+    Person(String name) {
+        this.name = name;
+    }
+    void display() {
+        System.out.println(name);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Person("John");
+        p.display();
+    }
+}
+
+3)Here are 10 simple Java programs on Interface:
+
+1. *Basic Interface*:
+interface Printable {
+    void print();
+}
+class Document implements Printable {
+    public void print() {
+        System.out.println("Printing document");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Printable p = new Document();
+        p.print();
+    }
+}
+2. *Interface with Multiple Methods*:
+interface Shape {
+    void draw();
+    void erase();
+}
+class Circle implements Shape {
+    public void draw() {
+        System.out.println("Drawing circle");
+    }
+    public void erase() {
+        System.out.println("Erasing circle");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Shape s = new Circle();
+        s.draw();
+        s.erase();
+    }
+}
+3. *Interface with Constants*:
+interface MathConstants {
+    int MAX_VALUE = 100;
+    int MIN_VALUE = 0;
+}
+class Calculator implements MathConstants {
+    void display() {
+        System.out.println("Max: " + MAX_VALUE);
+        System.out.println("Min: " + MIN_VALUE);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Calculator c = new Calculator();
+        c.display();
+    }
+}
+4. *Multiple Inheritance using Interface*:
+interface A {
+    void methodA();
+}
+interface B {
+    void methodB();
+}
+class C implements A, B {
+    public void methodA() {
+        System.out.println("Method A");
+    }
+    public void methodB() {
+        System.out.println("Method B");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        C c = new C();
+        c.methodA();
+        c.methodB();
+    }
+}
+5. *Interface with Default Method*:
+interface Printable {
+    void print();
+    default void show() {
+        System.out.println("Showing document");
+    }
+}
+class Document implements Printable {
+    public void print() {
+        System.out.println("Printing document");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Printable p = new Document();
+        p.print();
+        p.show();
+    }
+}
+6. *Interface with Static Method*:
+interface MathOperations {
+    static int add(int a, int b) {
+        return a + b;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(MathOperations.add(2, 3));
+    }
+}
+7. *Interface with Private Method*:
+interface Printable {
+    void print();
+    private void show() {
+        System.out.println("Showing document");
+    }
+    default void display() {
+        show();
+        System.out.println("Displaying document");
+    }
+}
+class Document implements Printable {
+    public void print() {
+        System.out.println("Printing document");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Printable p = new Document();
+        p.print();
+        p.display();
+    }
+}
+8. *Marker Interface*:
+interface Serializable {
+}
+class Document implements Serializable {
+    void print() {
+        System.out.println("Printing document");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Document d = new Document();
+        d.print();
+    }
+}
+9. *Functional Interface*:
+@FunctionalInterface
+interface MathOperation {
+    int operation(int a, int b);
+}
+public class Main {
+    public static void main(String[] args) {
+        MathOperation add = (a, b) -> a + b;
+        System.out.println(add.operation(2, 3));
+    }
+}
+10. *Interface with Nested Interface*:
+interface A {
+    void methodA();
+    interface B {
+        void methodB();
+    }
+}
+class C implements A, A.B {
+    public void methodA() {
+        System.out.println("Method A");
+    }
+    public void methodB() {
+        System.out.println("Method B");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        C c = new C();
+        c.methodA();
+        c.methodB();
+    }
+}
+
+4)Here are 10 simple Java programs on Threads:
+
+1. *Creating Thread by Extending Thread Class*:
+class MyThread extends Thread {
+    public void run() {
+        System.out.println("Thread is running");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        MyThread t = new MyThread();
+        t.start();
+    }
+}
+2. *Creating Thread by Implementing Runnable Interface*:
+class MyThread implements Runnable {
+    public void run() {
+        System.out.println("Thread is running");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        MyThread m = new MyThread();
+        Thread t = new Thread(m);
+        t.start();
+    }
+}
+3. *Using Lambda Expression*:
+public class Main {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> {
+            System.out.println("Thread is running");
+        });
+        t.start();
+    }
+}
+4. *Thread Sleep*:
+public class Main {
+    public static void main(String[] args) {
+        Thread t = new Thread(() -> {
+            try {
+                Thread.sleep(1000);
+                System.out.println("Thread woke up");
+            } catch (InterruptedException e) {
+                System.out.println("Thread interrupted");
+            }
+        });
+        t.start();
+    }
+}
+5. *Thread Join*:
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> {
+            System.out.println("Thread is running");
+        });
+        t.start();
+        t.join();
+        System.out.println("Main thread continues");
+    }
+}
+6. *Thread Priority*:
+public class Main {
+    public static void main(String[] args) {
+        Thread t1 = new Thread(() -> {
+            System.out.println("Thread 1");
+        });
+        Thread t2 = new Thread(() -> {
+            System.out.println("Thread 2");
+        });
+        t1.setPriority(Thread.MIN_PRIORITY);
+        t2.setPriority(Thread.MAX_PRIORITY);
+        t1.start();
+        t2.start();
+    }
+}
+7. *Synchronized Method*:
+class Counter {
+    int count = 0;
+    synchronized void increment() {
+        count++;
+    }
+}
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Counter c = new Counter();
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) c.increment();
+        });
+        Thread t2 = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) c.increment();
+        });
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println(c.count);
+    }
+}
+8. *Synchronized Block*:
+class Counter {
+    int count = 0;
+    void increment() {
+        synchronized (this) {
+            count++;
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Counter c = new Counter();
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) c.increment();
+        });
+        Thread t2 = new Thread(() -> {
+            for (int i = 0; i < 1000; i++) c.increment();
+        });
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
+        System.out.println(c.count);
+    }
+}
+9. *Deadlock*:
+class A {
+    synchronized void methodA(B b) {
+        System.out.println("A's methodA");
+        b.methodB();
+    }
+    synchronized void methodB() {
+        System.out.println("A's methodB");
+    }
+}
+class B {
+    synchronized void methodB() {
+        System.out.println("B's methodB");
+        new A().methodA(this);
+    }
+    synchronized void methodA() {
+        System.out.println("B's methodA");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        A a = new A();
+        B b = new B();
+        Thread t1 = new Thread(() -> a.methodA(b));
+        Thread t2 = new Thread(() -> b.methodB());
+        t1.start();
+        t2.start();
+    }
+}
+10. *Inter-Thread Communication*:
+class Shared {
+    int data;
+    boolean available = false;
+    synchronized void produce(int data) {
+        if (available) {
+            try {
+                wait();
+            } catch (InterruptedException e) {}
+        }
+        this.data = data;
+        available = true;
+        notify();
+    }
+    synchronized
+
+4)Here are 10 simple Java programs on Abstract Class in basic level:
+
+1. *Basic Abstract Class*:
+abstract class Animal {
+    abstract void sound();
+}
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Barks");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.sound();
+    }
+}
+2. *Abstract Class with Method*:
+abstract class Shape {
+    abstract void draw();
+    void color() {
+        System.out.println("Color is red");
+    }
+}
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing circle");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Shape s = new Circle();
+        s.draw();
+        s.color();
+    }
+}
+3. *Abstract Class with Constructor*:
+abstract class Person {
+    Person() {
+        System.out.println("Person created");
+    }
+    abstract void work();
+}
+class Employee extends Person {
+    Employee() {
+        System.out.println("Employee created");
+    }
+    void work() {
+        System.out.println("Working");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Person p = new Employee();
+        p.work();
+    }
+}
+4. *Abstract Class with Variables*:
+abstract class Student {
+    String name;
+    Student(String n) {
+        name = n;
+    }
+    abstract void study();
+}
+class SchoolStudent extends Student {
+    SchoolStudent(String n) {
+        super(n);
+    }
+    void study() {
+        System.out.println(name + " is studying");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Student s = new SchoolStudent("John");
+        s.study();
+    }
+}
+5. *Simple Inheritance*:
+abstract class Animal {
+    void eat() {
+        System.out.println("Eating");
+    }
+    abstract void sound();
+}
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Barks");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.eat();
+        a.sound();
+    }
+}
+6. *Abstract Class with Multiple Methods*:
+abstract class Math {
+    abstract int add(int a, int b);
+    abstract int subtract(int a, int b);
+}
+class Calculator extends Math {
+    int add(int a, int b) {
+        return a + b;
+    }
+    int subtract(int a, int b) {
+        return a - b;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Math m = new Calculator();
+        System.out.println(m.add(5, 3));
+        System.out.println(m.subtract(5, 3));
+    }
+}
+7. *Real-World Example*:
+abstract class Vehicle {
+    abstract void start();
+    void stop() {
+        System.out.println("Stopping");
+    }
+}
+class Car extends Vehicle {
+    void start() {
+        System.out.println("Car started");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Vehicle v = new Car();
+        v.start();
+        v.stop();
+    }
+}
+8. *Abstract Class with Default Method*:
+abstract class Printer {
+    abstract void print();
+    void show() {
+        System.out.println("Showing document");
+    }
+}
+class DocumentPrinter extends Printer {
+    void print() {
+        System.out.println("Printing document");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Printer p = new DocumentPrinter();
+        p.print();
+        p.show();
+    }
+}
+9. *Simple Abstract Class Example*:
+abstract class Test {
+    abstract void display();
+}
+class Demo extends Test {
+    void display() {
+        System.out.println("Hello");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Test t = new Demo();
+        t.display();
+    }
+}
+10. *Abstract Class with Static Variable*:
+abstract class Counter {
+    static int count = 0;
+    abstract void increment();
+}
+class MyCounter extends Counter {
+    void increment() {
+        count++;
+        System.out.println(count);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Counter c = new MyCounter();
+        c.increment();
+        c.increment();
+    }
+}
